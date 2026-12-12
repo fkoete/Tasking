@@ -44,11 +44,22 @@ body{margin:0}
 .express-page .catalogue{padding:70px 0 82px;background:#f5f6f5}
 .express-page .section-heading{gap:45px;margin-bottom:30px}
 .express-page .section-heading>p{font-size:13px}
+.express-page .catalogue-banner{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-bottom:30px;padding:26px 30px;border:1px solid #d8e1e5;border-left:5px solid var(--blue);border-radius:8px;background:#fff;box-shadow:0 8px 24px rgba(11,28,45,.06)}
+.express-page .catalogue-banner-copy .eyebrow{margin-bottom:8px}
+.express-page .catalogue-banner h2{margin:0;color:var(--navy);font-size:clamp(26px,3vw,36px);line-height:1.18;letter-spacing:-.025em;font-weight:600}
+.express-page .catalogue-banner-copy>p:last-child{margin:8px 0 0;color:var(--muted);font-size:14px}
+.express-page .catalogue-helper{display:flex;align-items:center;gap:10px;max-width:330px;margin:0;padding:12px 15px;border-radius:6px;background:#eaf3f8;color:#174e70;font-size:13px;font-weight:700;line-height:1.5}
+.express-page .catalogue-helper span{font-size:22px;line-height:1;color:var(--blue)}
 .express-page .category-nav{margin-bottom:58px;border-color:#cfd7dc}
 .express-page .category-nav a{min-height:57px;margin-right:18px;padding:12px 14px 12px 0;border-color:#cfd7dc;font-size:12px;font-weight:600;color:#344553}
 .express-page .category-nav a:hover span{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .express-page .group-label{gap:16px;margin-bottom:18px;padding-bottom:12px;border-color:#cfd7dc}
 .express-page .group-label h3{font-size:18px;font-weight:600}
+.express-page .group-label>span{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.express-page .group-label>span>a{display:grid;place-items:center;width:42px;height:42px;border:1px solid #a8c3d2;border-radius:50%;background:#fff;color:var(--blue);font-size:14px;font-weight:800;text-decoration:none;transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.express-page .group-label>span>a:hover{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(20,116,184,.22);transform:translateY(-1px)}
+.express-page .group-label>span>a:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
+.express-page .group-label>span>small{max-width:74px;color:var(--muted);font-size:9px;font-weight:600;line-height:1.15;text-align:center}
 .express-page .service-card{padding:25px 27px;border-color:var(--line);border-radius:0;box-shadow:none}
 .express-page .service-accordion{width:100%;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .express-page .service-accordion summary{padding:14px 2px;color:var(--navy);font-size:12px;font-weight:700;cursor:pointer;list-style-position:inside}
@@ -86,6 +97,12 @@ body{margin:0}
 .express-page .card-footer p{font-size:11px}
 .express-page .button-outline{border-color:#aebbc4;border-radius:0;background:#fff;color:var(--navy)}
 .express-page .button-outline:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.express-page .service-card [data-checkout],
+.express-page .service-card .checkout{display:inline-flex;align-items:center;justify-content:center;min-width:148px;min-height:48px;padding:12px 22px;border:2px solid var(--blue);border-radius:6px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em;text-align:center;text-decoration:none;box-shadow:0 5px 14px rgba(23,91,135,.22);transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.express-page .service-card [data-checkout]:hover:not(:disabled),
+.express-page .service-card .checkout:hover:not(:disabled){border-color:#12496c;background:#12496c;color:#fff;box-shadow:0 7px 18px rgba(23,91,135,.3);transform:translateY(-1px)}
+.express-page .service-card [data-checkout]:focus-visible,
+.express-page .service-card .checkout:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
 .express-page .card-grid{gap:16px}
 .express-page .card-grid .service-card h4{font-size:19px}
 .express-page .service-card>p:not(.card-lead){font-size:12px}
@@ -123,3 +140,25 @@ body{margin:0}
 .express-page .service-card>p:not(.card-lead){font-size:14px;line-height:1.65}
 .express-page .service-card .plain-list{font-size:14px;line-height:1.65}
 .express-page .service-card .plain-list li{margin:8px 0}
+
+/* Keep stacked featured cards spaced evenly, align 2-item component grids, and stretch card sections inside card-grid. */
+.express-page .service-group>.service-card+.service-card,.express-page .service-group>.service-card+.card-grid{margin-top:16px}
+.express-page .component-grid:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+.express-page .card-grid .service-card>.card-top,.express-page .card-grid .service-card>.problem,.express-page .card-grid .service-card>.includes-title,.express-page .card-grid .service-card>.card-footer{width:100%}
+.express-page .card-grid .service-card>.card-footer{margin-top:auto}
+@media(max-width:420px){.express-page .component-grid:has(>div:nth-child(2):last-child){grid-template-columns:1fr}}
+
+/* Make the service-card pricing box slightly more prominent while keeping the restrained style. */
+.express-page .price{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:5px;padding:7px 12px;border:1px solid #cbd7df;background:#f4f8fa;color:var(--muted);font-size:12px;line-height:1.35}
+.express-page .price b{margin-left:0;color:var(--navy);font-size:14px;font-weight:700}
+.express-page .service-card.featured .price{padding:8px 14px;border-color:#9bb8ca;border-left:3px solid var(--blue);background:#eef5f9}
+.express-page .service-card.featured .price b{font-size:15px}
+
+/* Arrange the six category links in a balanced 3x2 grid on desktop. */
+.express-page .category-nav{grid-template-columns:repeat(3,1fr);border-bottom:0}
+.express-page .category-nav a,.express-page .category-nav a:last-child{margin-right:0;padding:14px 18px;border-right:1px solid #cfd7dc;border-bottom:1px solid #cfd7dc}
+.express-page .category-nav a:first-child,.express-page .category-nav a:nth-child(4){padding-left:0}
+.express-page .category-nav a:nth-child(3n),.express-page .category-nav a:last-child{border-right:0;padding-right:0}
+@media(max-width:720px){.express-page .catalogue-banner{align-items:flex-start;flex-direction:column;gap:15px;padding:22px}.express-page .catalogue-helper{max-width:none}}
+@media(max-width:720px){.express-page .category-nav{grid-template-columns:1fr 1fr}.express-page .category-nav a,.express-page .category-nav a:last-child{padding:12px 10px 12px 0;border-right:0;border-bottom:1px solid #cfd7dc}.express-page .category-nav a:nth-child(3n){padding-right:10px}}
+@media(max-width:420px){.express-page .category-nav{grid-template-columns:1fr}}

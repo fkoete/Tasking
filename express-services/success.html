@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Confirmed | Tasker247</title>
+</head>
+<body style="font-family:sans-serif; max-width:600px; margin:60px auto; padding:20px; text-align:center;">
+  <h1 style="color:#059669;">Payment Received</h1>
+  <p id="order-details">Loading your order reference...</p>
+  <p style="color:#4B5563; font-size:15px;">
+    Your official PDF Tax Invoice has been emailed to you. To begin processing your request,
+    tap the button below to message our team on WhatsApp so we can tell you which supporting
+    documents to send through.
+  </p>
+  <a id="wa-onboarding-btn" href="https://wa.me" target="_blank"
+     style="display:inline-block; margin-top:20px; padding:14px 24px; background:#25D366; color:#fff; text-decoration:none; font-weight:bold; border-radius:8px;">
+    Continue on WhatsApp to Submit Documents
+  </a>
+
+  <script>
+    const API_BASE = "https://onrender.com";
+    const params = new URLSearchParams(window.location.search);
+    const ref = params.get("ref");
+
+    if (ref) {
+      fetch(`${API_BASE}/orders/${encodeURIComponent(ref)}/`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.reference) {
+            document.getElementById("order-details").innerHTML =
+              `<strong>Reference:</strong> ${data.reference}<br/><strong>Service:</strong> ${data.service_name}`;
+            document.getElementById("wa-onboarding-btn").href = data.whatsapp_url;
+          }
+        });
+    }
+  </script>
+</body>
+</html>

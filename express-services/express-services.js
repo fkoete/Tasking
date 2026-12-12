@@ -1,14 +1,6 @@
-
+﻿
 (() => {
   'use strict';
-
-  // Configure hosted checkout URLs only after service scope and pricing
-  // have been approved. Never place payment credentials in this file.
-  const checkoutUrls = {
-    'company-establishment': '',
-    'national-credit-registration': '',
-    'trademark-search-filing': ''
-  };
 
   // Mobile navigation
   const toggle = document.querySelector(
@@ -60,37 +52,84 @@
     });
   }
 
-  // Checkout controls
+  // Checkout controls use the service slug and sample price on each button.
+  const samplePrices = {
+    'company-establishment': 950,
+    'us-llc-corporation-setup': 11800,
+    'us-company-formation': 11800,
+    'uk-ltd-company-formation': 3500,
+    'external-company-formation-and-setup': 5000,
+    'national-credit-registration': 2500,
+    'psira-registration': 1800,
+    'sahpra-registration': 3500,
+    'coida-registration': 1200,
+    'coida-filing': 950,
+    'transport-permits-cbrta': 2500,
+    'transport-permits-nptr': 2500,
+    'transport-permits-pre': 2000,
+    'transport-permits-sars-itac': 2500,
+    'tremcard-placards': 750,
+    'fic-registration-onboarding-pack': 4500,
+    'import-export-licence': 1800,
+    'trade-agreements-support': 1500,
+    'industry-bbbee': 1200,
+    'npo-npc-registration': 6500,
+    'board-pack': 2500,
+    'cooperative-pack': 3500,
+    'trademark-search-filing': 2200,
+    'appointment-scheduling-reminders': 500,
+    'transcription': 120
+  };
+
   document
-    .querySelectorAll('.express-page [data-checkout]')
+    .querySelectorAll('[data-checkout]')
     .forEach(button => {
-      const checkoutUrl =
-        checkoutUrls[button.dataset.checkout]?.trim();
-
-      // Checkout remains disabled until a valid URL is configured.
-      if (!checkoutUrl) {
-        button.disabled = true;
-        button.textContent = 'Checkout unavailable';
-
-        button.setAttribute(
-          'aria-label',
-          'Checkout is not available yet'
-        );
-
-        button.title =
-          'Checkout will be enabled after the service and payment setup are approved.';
-
-        return;
-      }
-
-      button.disabled = false;
-      button.textContent = 'Proceed to checkout';
-
-      button.removeAttribute('aria-label');
-      button.removeAttribute('title');
-
       button.addEventListener('click', () => {
-        window.location.assign(checkoutUrl);
+        const card = button.closest('.service-card');
+        const title = card?.querySelector('h4')?.textContent.trim();
+        const samplePrice = samplePrices[button.dataset.checkout];
+
+        if (title && samplePrice > 0 && typeof window.openCheckoutModal === 'function') {
+          window.openCheckoutModal(button.dataset.checkout, title, samplePrice);
+        }
       });
     });
+
+  document.querySelectorAll('.service-card').forEach(card => {
+    const heading = card.querySelector('h4')?.textContent.trim();
+    const slug = heading?.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!heading || !slug || card.querySelector('[data-checkout]')) return;
+
+    const isBoardPack = heading === 'Board Pack';
+    const isCooperativePack = heading === 'Cooperative Pack';
+    const isExternalFormation = heading === 'External Company Formation and Setup';
+    if (!isBoardPack && !isCooperativePack && !isExternalFormation) return;
+
+    const serviceSlug = isBoardPack
+      ? 'board-pack'
+      : isCooperativePack
+        ? 'cooperative-pack'
+        : 'external-company-formation-and-setup';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button button-outline checkout';
+    button.dataset.checkout = serviceSlug;
+    button.textContent = 'Buy Now';
+    button.addEventListener('click', () => {
+      const amount = samplePrices[serviceSlug];
+      if (typeof window.openCheckoutModal === 'function') {
+        window.openCheckoutModal(serviceSlug, heading, amount);
+      }
+    });
+    card.append(button);
+  });
+
+  document.querySelectorAll('[data-checkout]').forEach(button => {
+    const amount = samplePrices[button.dataset.checkout];
+    const card = button.closest('.service-card');
+    const price = card?.querySelector('.price');
+    if (amount && price && !price.textContent.includes('R')) {
+      price.innerHTML = `Sample price <b>R${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2 })} excl. VAT</b>`;
+    }
+  });
 })();

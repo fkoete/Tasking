@@ -695,8 +695,11 @@
           }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Checkout failed");
-        window.location.href = data.paylink_url;
+      if (!res.ok || !data.paylink_url) {
+        throw new Error(data.error || "Payment gateway did not return a valid link.");
+      }
+      window.location.href = data.paylink_url;
+
       } catch (err) {
         alert(err.message);
         btn.disabled = false;
